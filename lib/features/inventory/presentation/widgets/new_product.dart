@@ -1,3 +1,6 @@
+import 'package:billing_app/features/inventory/domain/entities/inventory_entity.dart';
+import 'package:billing_app/features/inventory/presentation/controllers/inventory_controller.dart';
+import 'package:billing_app/features/inventory/presentation/controllers/inventory_state.dart';
 import 'package:billing_app/widgets/my_button.dart';
 import 'package:billing_app/widgets/my_container.dart';
 import 'package:billing_app/widgets/my_text_field.dart';
@@ -15,6 +18,25 @@ class _NewProductState extends State<NewProduct> {
   TextEditingController nameController = TextEditingController();
   TextEditingController qtyController = TextEditingController();
   TextEditingController priceController = TextEditingController();
+
+  @override
+  void initState() {
+    inventoryController.inventoryAddState.addListener(() {
+      if (inventoryController.inventoryAddState.value is InventoryAddSuccess) {
+        clearfields();
+        inventoryController.inventoryAddState.value = InventoryAddInitial();
+      }
+    });
+    super.initState();
+  }
+
+  void clearfields() {
+    modelNoController.clear();
+    nameController.clear();
+    qtyController.clear();
+    priceController.clear();
+  }
+
   @override
   Widget build(BuildContext context) {
     return MyContainer(
@@ -51,12 +73,38 @@ class _NewProductState extends State<NewProduct> {
               ),
             ],
           ),
-          Align(
-            alignment: .bottomEnd,
-            child: SizedBox(
-              width: 200,
-              child: MyButton(onPressed: () {}, child: Text('Add Product')),
-            ),
+          ValueListenableBuilder(
+            valueListenable: inventoryController.inventoryAddState,
+            builder: (context, value, child) {
+              return Column(
+                children: [
+                  Align(
+                    alignment: .bottomEnd,
+                    child: SizedBox(
+                      width: 200,
+                      child: value is InventoryAddLoading
+                          ? Center(child: CircularProgressIndicator())
+                          : MyButton(
+                              onPressed: () {
+                                inventoryController.addInventory(
+                                  InventoryEntity(
+                                    modelNo: modelNoController.text.trim(),
+                                    itemName: nameController.text.trim(),
+                                    price: double.parse(
+                                      priceController.text.trim(),
+                                    ),
+                                    qty: int.parse(qtyController.text.trim()),
+                                  ),
+                                );
+                              },
+                              child: Text('Add Product'),
+                            ),
+                    ),
+                  ),
+                  if (value is InventoryAddError) Text(value.error!),
+                ],
+              );
+            },
           ),
         ],
       ),

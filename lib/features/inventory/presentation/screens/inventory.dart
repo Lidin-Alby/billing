@@ -7,15 +7,16 @@ class Inventory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(48),
-          child: Column(
-            children: [NewProduct(), SizedBox(height: 24), Stock()],
-          ),
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(48, 48, 48, 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: const [
+          NewProduct(),
+          SizedBox(height: 24),
+          Expanded(child: Stock()),
+        ],
+      ),
     );
   }
 }

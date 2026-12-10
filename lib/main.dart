@@ -26,6 +26,9 @@ class MyApp extends StatelessWidget {
           onSurface: Color(0xffC0C0C0),
           tertiary: Color(0xffEEECFF),
         ),
+        progressIndicatorTheme: ProgressIndicatorThemeData(
+          color: Color(0xff5748E5),
+        ),
       ),
       home: Frame(),
     );
