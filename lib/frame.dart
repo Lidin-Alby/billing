@@ -2,7 +2,7 @@ import 'package:billing_app/features/dashboard/presentation/screens/dashboard.da
 import 'package:billing_app/features/inventory/presentation/screens/inventory.dart';
 import 'package:billing_app/features/new_invoice/presentation/screens/new_invoice.dart';
 import 'package:billing_app/nav_controller.dart';
-import 'package:billing_app/widgets/nav_button.dart';
+import 'package:billing_app/shared/widgets/nav_button.dart';
 import 'package:flutter/material.dart';
 
 class Frame extends StatefulWidget {

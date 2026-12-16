@@ -1,4 +1,4 @@
-import 'package:billing_app/widgets/my_button.dart';
+import 'package:billing_app/shared/widgets/my_button.dart';
 import 'package:flutter/material.dart';
 
 class OrderItem extends StatefulWidget {

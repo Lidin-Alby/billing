@@ -1,9 +1,9 @@
 import 'package:billing_app/features/inventory/domain/entities/inventory_entity.dart';
 import 'package:billing_app/features/inventory/presentation/controllers/inventory_controller.dart';
 import 'package:billing_app/features/inventory/presentation/controllers/inventory_state.dart';
-import 'package:billing_app/widgets/my_button.dart';
-import 'package:billing_app/widgets/my_container.dart';
-import 'package:billing_app/widgets/my_text_field.dart';
+import 'package:billing_app/shared/widgets/my_button.dart';
+import 'package:billing_app/shared/widgets/my_container.dart';
+import 'package:billing_app/shared/widgets/my_text_field.dart';
 import 'package:flutter/material.dart';
 
 class NewProduct extends StatefulWidget {

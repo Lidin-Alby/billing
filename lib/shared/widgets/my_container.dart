@@ -7,14 +7,13 @@ class MyContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: .all(24),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primary,
+    return Material(
+      color: Theme.of(context).colorScheme.primary,
+      shape: RoundedRectangleBorder(
         borderRadius: .circular(12),
-        border: Border.all(color: Theme.of(context).colorScheme.secondary),
+        side: BorderSide(color: Theme.of(context).colorScheme.secondary),
       ),
-      child: child,
+      child: Padding(padding: const EdgeInsets.all(24), child: child),
     );
   }
 }

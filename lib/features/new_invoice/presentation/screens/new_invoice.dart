@@ -1,9 +1,9 @@
 import 'package:billing_app/features/new_invoice/presentation/widgets/customer_details.dart';
 import 'package:billing_app/features/new_invoice/presentation/widgets/order_item.dart';
 import 'package:billing_app/features/new_invoice/presentation/widgets/order_summary.dart';
-import 'package:billing_app/widgets/my_button.dart';
-import 'package:billing_app/widgets/my_container.dart';
-import 'package:billing_app/widgets/my_text_field.dart';
+import 'package:billing_app/shared/widgets/my_button.dart';
+import 'package:billing_app/shared/widgets/my_container.dart';
+import 'package:billing_app/shared/widgets/my_text_field.dart';
 
 import 'package:flutter/material.dart';
 

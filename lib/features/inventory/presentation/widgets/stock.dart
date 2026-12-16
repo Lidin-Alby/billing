@@ -1,6 +1,6 @@
 import 'package:billing_app/features/inventory/presentation/controllers/inventory_controller.dart';
 import 'package:billing_app/features/inventory/presentation/controllers/inventory_state.dart';
-import 'package:billing_app/widgets/my_container.dart';
+import 'package:billing_app/shared/widgets/my_container.dart';
 import 'package:flutter/material.dart';
 
 class Stock extends StatefulWidget {
